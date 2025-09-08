@@ -1,0 +1,93 @@
+name: TreatyManager
+version: 1.0.0
+main: com.hidefinition.treatymanager.TreatyManagerPlugin
+author: HiDefinition
+description: A comprehensive plugin for managing coalitions and treaties between players
+api-version: 1.21
+softdepend: [Vault]
+
+commands:
+  treaty:
+    description: Main treaty management command
+    usage: /treaty <subcommand>
+    permission: treatymanager.use
+    aliases: [tr, coalition, coal]
+  treaties:
+    description: View all treaties
+    usage: /treaties
+    permission: treatymanager.view
+  coalition:
+    description: Coalition management commands
+    usage: /coalition <subcommand>
+    permission: treatymanager.coalition.use
+
+permissions:
+  treatymanager.*:
+    description: Gives access to all TreatyManager commands
+    default: op
+    children:
+      treatymanager.use: true
+      treatymanager.admin: true
+      treatymanager.coalition.create: true
+      treatymanager.coalition.disband: true
+      treatymanager.coalition.invite: true
+      treatymanager.coalition.kick: true
+      treatymanager.coalition.leave: true
+      treatymanager.treaty.create: true
+      treatymanager.treaty.propose: true
+      treatymanager.treaty.accept: true
+      treatymanager.treaty.decline: true
+      treatymanager.treaty.revoke: true
+      treatymanager.view: true
+  
+  treatymanager.use:
+    description: Basic treaty manager usage
+    default: true
+  
+  treatymanager.admin:
+    description: Administrative commands
+    default: op
+  
+  treatymanager.coalition.create:
+    description: Create coalitions
+    default: true
+  
+  treatymanager.coalition.disband:
+    description: Disband coalitions (leaders only)
+    default: true
+  
+  treatymanager.coalition.invite:
+    description: Invite players to coalitions
+    default: true
+  
+  treatymanager.coalition.kick:
+    description: Kick players from coalitions
+    default: true
+  
+  treatymanager.coalition.leave:
+    description: Leave coalitions
+    default: true
+  
+  treatymanager.treaty.create:
+    description: Create treaties
+    default: true
+  
+  treatymanager.treaty.propose:
+    description: Propose treaties to coalitions
+    default: true
+  
+  treatymanager.treaty.accept:
+    description: Accept treaty proposals
+    default: true
+  
+  treatymanager.treaty.decline:
+    description: Decline treaty proposals
+    default: true
+  
+  treatymanager.treaty.revoke:
+    description: Revoke existing treaties
+    default: true
+  
+  treatymanager.view:
+    description: View treaties and coalitions
+    default: true

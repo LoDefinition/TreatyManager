@@ -1,0 +1,141 @@
+# Treaty Manager Configuration
+# Plugin by HiDefinition
+
+# General Settings
+settings:
+  # Maximum number of coalitions allowed on the server
+  max-coalitions-per-server: 50
+  
+  # Maximum members per coalition
+  max-members-per-coalition: 20
+  
+  # Maximum treaties per coalition
+  max-treaties-per-coalition: 10
+  
+  # Default treaty expiration in days (0 = no expiration)
+  treaty-expiry-days: 30
+  
+  # Automatically cleanup expired treaties
+  auto-cleanup-expired: true
+  
+  # Require both coalition leaders to approve treaties
+  require-both-leaders-for-treaty: false
+  
+  # Allow coalitions across different worlds
+  allow-cross-world-coalitions: true
+  
+  # Enable GUI interactions
+  enable-gui: true
+  
+  # Enable treaty books
+  enable-treaty-books: true
+
+# Security Settings
+security:
+  # Enable rate limiting for commands
+  enable-rate-limiting: true
+  
+  # Rate limit window in seconds
+  rate-limit-window: 2
+  
+  # Maximum daily coalition creations per player
+  max-daily-coalition-creations: 3
+  
+  # Maximum daily treaty proposals per player
+  max-daily-treaty-proposals: 10
+  
+  # Enable input validation
+  strict-input-validation: true
+  
+  # Block profanity in names and descriptions
+  block-profanity: true
+  
+  # Log suspicious activities
+  log-suspicious-activity: true
+
+# Message Formatting
+messages:
+  # Success messages
+  coalition-created: "Coalition {name} has been created!"
+  coalition-disbanded: "Coalition {name} has been disbanded"
+  player-invited: "{player} has been invited to {coalition}"
+  player-kicked: "{player} has been kicked from {coalition}"
+  player-left: "You have left coalition {coalition}"
+  
+  # Treaty messages
+  treaty-proposed: "Treaty {name} has been proposed to {target}"
+  treaty-accepted: "Treaty {name} has been accepted"
+  treaty-declined: "Treaty {name} has been declined"
+  treaty-revoked: "Treaty {name} has been revoked"
+  treaty-expired: "Treaty {name} has expired"
+  
+  # Error messages
+  no-permission: "You don't have permission to {action}!"
+  player-only: "This command can only be used by players!"
+  invalid-coalition: "Coalition not found: {name}"
+  invalid-treaty: "Treaty not found: {name}"
+  already-in-coalition: "You are already in a coalition!"
+  not-in-coalition: "You are not in a coalition!"
+  coalition-full: "Coalition is full! Maximum {max} members allowed."
+  treaty-limit-reached: "Maximum {max} treaties reached for your coalition!"
+  
+  # Rate limiting messages
+  rate-limited: "Please wait before using this command again!"
+  daily-limit-reached: "You have reached your daily limit for {action}!"
+  
+  # Validation messages
+  invalid-name: "Invalid name! Use 3-32 alphanumeric characters only."
+  invalid-description: "Invalid description! Maximum 256 characters allowed."
+  invalid-tag: "Invalid tag! Use up to 6 alphanumeric characters only."
+  suspicious-input: "Your input contains suspicious content and has been blocked!"
+
+# GUI Settings
+gui:
+  # GUI titles
+  coalition-main-title: "§b✦ Coalition Management"
+  coalition-list-title: "§b🏛️ Public Coalitions"
+  treaty-list-title: "§b📜 {coalition} Treaties"
+  
+  # Item names and descriptions
+  create-coalition-item: "§a🏗️ Create Coalition"
+  browse-coalitions-item: "§b📋 Browse Coalitions"
+  manage-members-item: "§b👥 Manage Members"
+  treaties-item: "§b📜 Treaties"
+  settings-item: "§b⚙️ Coalition Settings"
+
+# Database Settings (for future MySQL support)
+database:
+  enabled: false
+  host: "localhost"
+  port: 3306
+  database: "treatymanager"
+  username: "user"
+  password: "password"
+  table-prefix: "tm_"
+
+# Integration Settings
+integrations:
+  # Dynmap integration (show coalitions on map)
+  dynmap: false
+  
+  # PlaceholderAPI integration
+  placeholderapi: false
+  
+  # Economy integration (require payment for coalitions/treaties)
+  economy: false
+  coalition-creation-cost: 1000.0
+  treaty-proposal-cost: 500.0
+
+# Logging Settings
+logging:
+  # Log coalition activities
+  log-coalition-activities: true
+  
+  # Log treaty activities
+  log-treaty-activities: true
+  
+  # Log security incidents
+  log-security-incidents: true
+  
+  # Log level (INFO, WARNING, SEVERE)
+  log-level: "INFO"
